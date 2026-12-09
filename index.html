@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Event Management — Multi-Agent Planning Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =========================================================
+       1. OPENING / AUTHENTICATION EXPERIENCE
+       (Blurred background image + Blue & Black mix + Black & White UI + Orange Welcome Popup)
+       ========================================================= -->
+  <div id="authExperience" class="auth-experience">
+    <!-- Blurred Given Background Image + Blue/Black Overlay -->
+    <div class="auth-bg-image" aria-hidden="true"></div>
+    <div class="auth-bg-overlay" aria-hidden="true"></div>
+
+    <!-- Welcome Popup ("Well Come to Ai event Management" in Orange) -->
+    <div id="welcomePopup" class="welcome-popup-backdrop" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+      <div class="welcome-popup-card">
+        <div class="welcome-badge">AI MULTI-AGENT STUDIO</div>
+        <h1 id="welcomeTitle" class="welcome-title">Well Come to Ai event Management</h1>
+        <p class="welcome-subtitle">
+          Plan unforgettable events with <strong>3 collaborating AI Agents</strong> powered by the <strong>Google Gemini API</strong> — from venue design &amp; merch to budget, vendors, guest lists, and real-time corrections.
+        </p>
+        <div class="welcome-highlights">
+          <span>3 Collaborating AI Agents</span>
+          <span>Gemini API Powered</span>
+          <span>Saved Automatically</span>
+        </div>
+        <button id="enterAppBtn" class="btn-orange-welcome" type="button">
+          Continue to Sign In / Create Account →
+        </button>
+      </div>
+    </div>
+
+    <!-- Black & White Login / Create Account Container -->
+    <main class="auth-wrapper">
+      <div class="auth-brand-panel">
+        <div class="brand-pill">GEMINI AI POWERED</div>
+        <h2 class="brand-heading">Orchestrate Every Detail Effortlessly.</h2>
+        <p class="brand-copy">
+          Sign in to access your saved event blueprint, collaborate with our three specialized AI agents, choose curated venues, merch &amp; linked photographers, and refine every plan live.
+        </p>
+        <ul class="brand-feature-list">
+          <li><strong>Agent 1 (Nova):</strong> Event Concept, Schedule &amp; Timeline</li>
+          <li><strong>Agent 2 (Atlas):</strong> Vendors, Budget, Merch &amp; Photographers</li>
+          <li><strong>Agent 3 (Aura):</strong> Live Client Chat for Plan Changes &amp; Corrections</li>
+        </ul>
+        <button id="reopenWelcomeBtn" class="btn-bw-outline" type="button">View Welcome Message</button>
+      </div>
+
+      <section class="auth-card" aria-label="Account Authentication">
+        <div class="auth-tabs" role="tablist">
+          <button id="tabSignIn" class="auth-tab active" type="button" role="tab" aria-selected="true">Sign In</button>
+          <button id="tabSignUp" class="auth-tab" type="button" role="tab" aria-selected="false">Create Account</button>
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="signInForm" class="auth-form" autocomplete="on">
+          <h3 class="auth-form-title">Welcome Back</h3>
+          <p class="auth-form-desc">Already have an account? Sign in with your email and password.</p>
+
+          <div class="form-group">
+            <label for="loginEmail">Email or Username</label>
+            <input id="loginEmail" type="text" placeholder="e.g. alex@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" placeholder="Enter your password" required />
+          </div>
+
+          <div id="signInError" class="auth-error" hidden></div>
+
+          <button class="btn-bw-primary" type="submit">Sign In to Workspace</button>
+
+          <p class="auth-switch-hint">
+            New here? <button id="goToSignUpBtn" class="link-btn" type="button">Create an account</button>
+          </p>
+        </form>
+
+        <!-- Create Account Form -->
+        <form id="signUpForm" class="auth-form" hidden autocomplete="on">
+          <h3 class="auth-form-title">Create Account</h3>
+          <p class="auth-form-desc">Your account and all event plans are saved locally in your browser.</p>
+
+          <div class="form-group">
+            <label for="signupName">Full Name</label>
+            <input id="signupName" type="text" placeholder="e.g. Priya Sharma" required />
+          </div>
+
+          <div class="form-group">
+            <label for="signupEmail">Email Address</label>
+            <input id="signupEmail" type="email" placeholder="e.g. priya@eventstudio.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="signupPassword">Password</label>
+            <input id="signupPassword" type="password" minlength="4" placeholder="Create a password (min 4 chars)" required />
+          </div>
+
+          <div class="form-group">
+            <label for="signupAvatarUpload">Profile Picture (Optional Upload or Choose Avatar)</label>
+            <input id="signupAvatarUpload" type="file" accept="image/*" />
+            <div class="avatar-preset-row" id="avatarPresetRow">
+              <button type="button" class="avatar-preset selected" data-avatar="avatar1" title="Classic Avatar 1">PS</button>
+              <button type="button" class="avatar-preset" data-avatar="avatar2" title="Classic Avatar 2">AK</button>
+              <button type="button" class="avatar-preset" data-avatar="avatar3" title="Classic Avatar 3">EV</button>
+              <button type="button" class="avatar-preset" data-avatar="avatar4" title="Classic Avatar 4">AI</button>
+            </div>
+          </div>
+
+          <div id="signUpError" class="auth-error" hidden></div>
+
+          <button class="btn-bw-primary" type="submit">Create Account &amp; Enter</button>
+
+          <p class="auth-switch-hint">
+            Already have an account? <button id="goToSignInBtn" class="link-btn" type="button">Sign in instead</button>
+          </p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       2. MAIN DASHBOARD WORKSPACE
+       (White & Skin Colour Interface + Green Sidebar + Top-Right Account Profile)
+       ========================================================= -->
+  <div id="dashboardApp" class="dashboard-app" hidden>
+    <!-- Subtle Blurred Background Layer for Continuity -->
+    <div class="dash-bg-blur" aria-hidden="true"></div>
+
+    <!-- GREEN SIDEBAR -->
+    <aside class="green-sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo-mark">AI</div>
+        <div>
+          <div class="sidebar-brand-title">EventMind</div>
+          <div class="sidebar-brand-sub">3-Agent Planner</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">EVENT WORKSPACE</div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-section="overview" type="button">
+          <span class="nav-icon">◈</span>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-section="plan" type="button">
+          <span class="nav-icon">📋</span>
+          <span>Plan</span>
+        </button>
+        <button class="nav-item" data-section="vendors" type="button">
+          <span class="nav-icon">🏛️</span>
+          <span>Vendors</span>
+        </button>
+        <button class="nav-item" data-section="budget" type="button">
+          <span class="nav-icon">💳</span>
+          <span>Budget</span>
+        </button>
+        <button class="nav-item" data-section="tasks" type="button">
+          <span class="nav-icon">🤖</span>
+          <span>Tasks &amp; 3 AI Agents</span>
+        </button>
+        <button class="nav-item" data-section="files" type="button">
+          <span class="nav-icon">📁</span>
+          <span>Files &amp; Guests</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-event-box">
+        <label for="eventTypeSelect">Selected Event Type</label>
+        <select id="eventTypeSelect">
+          <option value="Corporate Tech Summit">Corporate Tech Summit</option>
+          <option value="Luxury Destination Wedding">Luxury Destination Wedding</option>
+          <option value="Product Launch Gala">Product Launch Gala</option>
+          <option value="Music & Cultural Festival">Music &amp; Cultural Festival</option>
+          <option value="Private Milestone Celebration">Private Milestone Celebration</option>
+        </select>
+      </div>
+
+      <div class="sidebar-ai-status">
+        <div class="ai-status-title">3 AI Agents Active</div>
+        <div class="ai-dot-row"><span class="dot pulse"></span> Nova · Planner AI</div>
+        <div class="ai-dot-row"><span class="dot pulse"></span> Atlas · Vendor &amp; Budget AI</div>
+        <div class="ai-dot-row"><span class="dot pulse"></span> Aura · Chat Editor AI</div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="openGeminiModalBtn" class="sidebar-action-btn" type="button">⚙ Gemini API Key</button>
+        <button id="exportMarkdownBtn" class="sidebar-action-btn" type="button">📄 Export Plan (.md)</button>
+        <button id="printPdfBtn" class="sidebar-action-btn" type="button">🖨 Print / Save PDF</button>
+        <button id="logoutBtn" class="sidebar-logout-btn" type="button">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT SHELL (White & Skin Colour Combination) -->
+    <div class="main-shell">
+      <!-- TOP BAR with Top-Right Account + User Name + Profile Picture -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Toggle Sidebar">☰</button>
+          <div>
+            <div class="topbar-eyebrow">AI EVENT MANAGEMENT DASHBOARD</div>
+            <h1 id="activePageHeading" class="topbar-title">Overview</h1>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="geminiStatusPill" class="gemini-pill" type="button" title="Configure Google Gemini API Key">
+            <span class="gemini-indicator" id="geminiIndicatorDot"></span>
+            <span id="geminiStatusText">Gemini API: Demo Mode</span>
+          </button>
+
+          <button id="toggleChatDrawerBtn" class="chat-toggle-btn" type="button">
+            ✨ Chat with Agent 3 (Aura)
+          </button>
+
+          <!-- Top-Right Account & Profile Picture Widget -->
+          <div class="account-widget" id="accountWidget">
+            <button id="accountMenuBtn" class="account-pill" type="button" aria-expanded="false">
+              <img id="topUserAvatar" class="account-avatar" src="" alt="User Profile Picture" />
+              <div class="account-meta">
+                <span class="account-label">Account</span>
+                <span id="topUserName" class="account-name">Guest User</span>
+              </div>
+              <span class="account-caret">▾</span>
+            </button>
+
+            <div id="accountDropdown" class="account-dropdown" hidden>
+              <div class="dropdown-user-info">
+                <strong id="dropdownFullName">User</strong>
+                <span id="dropdownEmail">user@example.com</span>
+              </div>
+              <button id="editProfileBtn" type="button">Edit Profile &amp; Photo</button>
+              <button id="dropdownGeminiBtn" type="button">Configure Gemini API</button>
+              <button id="exportAllDataBtn" type="button">Download Saved Event JSON</button>
+              <hr />
+              <button id="dropdownLogoutBtn" class="danger-text" type="button">Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN SCROLLABLE WORKSPACE -->
+      <main class="workspace-content">
+        <!-- ==================== SECTION: OVERVIEW ==================== -->
+        <section id="section-overview" class="view-section active">
+          <!-- Selected Event Type Overview Banner -->
+          <div class="skin-hero-card">
+            <div class="hero-text-col">
+              <div class="hero-tag">SELECTED EVENT OVERVIEW</div>
+              <h2 id="overviewEventTitle" class="hero-event-title">Corporate Tech Summit</h2>
+              <p id="overviewEventSummary" class="hero-event-summary">
+                A high-impact innovation summit featuring keynote stages, curated networking lounges, branded delegate collaterals, and full photography coverage.
+              </p>
+            </div>
+            <div class="hero-actions-col">
+              <button id="generatePlanGeminiBtn" class="btn-skin-dark" type="button">
+                ✨ Auto-Plan with 3 AI Agents
+              </button>
+              <button id="editCoreDetailsBtn" class="btn-skin-outline" type="button">
+                ✎ Edit Core Details
+              </button>
+            </div>
+          </div>
+
+          <!-- 1-Click Scenario Presets + Caught & Fixed Audit Proof -->
+          <div class="preset-strip" aria-label="Quick Event Presets">
+            <span class="preset-strip-label">Quick Presets:</span>
+            <button class="preset-btn" data-preset="summit" type="button">Tech Summit (350 guests)</button>
+            <button class="preset-btn" data-preset="wedding" type="button">Destination Wedding (220 guests)</button>
+            <button class="preset-btn" data-preset="festival" type="button">College / Music Fest (600 guests)</button>
+          </div>
+
+          <div id="caughtFixedBanner" class="caught-fixed-banner" hidden>
+            <strong>✦ 3-Agent Risk Audit (Caught &amp; Fixed):</strong>
+            <span id="caughtFixedText"></span>
+          </div>
+
+          <!-- 4 THINGS IN SAME FORMAT BELOW HEADING:
+               1. Event Schedule & Date
+               2. Location
+               3. No. of Guests
+               4. Budget -->
+          <div class="section-heading-row">
+            <h3 class="section-heading">Event Essentials</h3>
+            <span class="section-sub-note">Click any card to update, or ask AI Agent 3 in chat to revise</span>
+          </div>
+
+          <div class="four-cards-grid" id="fourEssentialsGrid">
+            <article class="essential-card" data-field="schedule">
+              <div class="essential-icon">📅</div>
+              <div class="essential-label">Event Schedule &amp; Date</div>
+              <div id="cardScheduleValue" class="essential-value">Dec 18, 2026 · 10:00 AM – 8:00 PM</div>
+              <button class="card-edit-link" data-edit="schedule" type="button">Edit</button>
+            </article>
+
+            <article class="essential-card" data-field="location">
+              <div class="essential-icon">📍</div>
+              <div class="essential-label">Location</div>
+              <div id="cardLocationValue" class="essential-value">Bengaluru International Convention Centre</div>
+              <button class="card-edit-link" data-edit="location" type="button">Edit</button>
+            </article>
+
+            <article class="essential-card" data-field="guests">
+              <div class="essential-icon">👥</div>
+              <div class="essential-label">No. of Guests</div>
+              <div id="cardGuestsValue" class="essential-value">350 Guests</div>
+              <button class="card-edit-link" data-edit="guests" type="button">Edit</button>
+            </article>
+
+            <article class="essential-card" data-field="budget">
+              <div class="essential-icon">💰</div>
+              <div class="essential-label">Budget</div>
+              <div id="cardBudgetValue" class="essential-value">$45,000</div>
+              <button class="card-edit-link" data-edit="budget" type="button">Edit</button>
+            </article>
+          </div>
+
+          <!-- AT A GLANCE HEADING + CLIENT CHOICES -->
+          <div class="at-a-glance-header">
+            <div>
+              <h2 class="glance-heading">At a Glance</h2>
+              <p class="glance-subtitle">Choose your favourite Venue Design, Merch &amp; Collaterals, and Linked Photographers.</p>
+            </div>
+            <div class="glance-summary-badge" id="glanceSelectionBadge">
+              Venue + Merch + Photographer Selected
+            </div>
+          </div>
+
+          <!-- 1) Favourite Venue Designs -->
+          <div class="glance-block">
+            <div class="glance-block-title">
+              <h3>1. Choose Your Favourite Venue Design</h3>
+              <span id="selectedVenuePill" class="selected-pill">Selected: Glass Atrium Pavilion</span>
+            </div>
+            <div id="venueDesignsGrid" class="choices-grid"></div>
+          </div>
+
+          <!-- 2) Merch & Collaterals -->
+          <div class="glance-block">
+            <div class="glance-block-title">
+              <h3>2. Merch &amp; Collaterals</h3>
+              <span id="selectedMerchCountPill" class="selected-pill">3 items selected</span>
+            </div>
+            <div id="merchCollateralsGrid" class="choices-grid merch-grid"></div>
+          </div>
+
+          <!-- 3) Suggested Photographers Linked With Us -->
+          <div class="glance-block">
+            <div class="glance-block-title">
+              <h3>3. Suggested Photographers (Linked With Us)</h3>
+              <span id="selectedPhotographerPill" class="selected-pill">Selected: Lumina Frame Studio</span>
+            </div>
+            <div id="photographersGrid" class="choices-grid"></div>
+          </div>
+
+          <!-- 3 AI Agents Collaboration Snapshot -->
+          <div class="glance-block">
+            <div class="glance-block-title">
+              <h3>How Our 3 AI Agents Collaborate on Your Event</h3>
+              <button class="btn-skin-outline btn-sm" data-jump="tasks" type="button">Open Full Agent Workspace →</button>
+            </div>
+            <div id="overviewAgentCollabGrid" class="agents-collab-grid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION: PLAN ==================== -->
+        <section id="section-plan" class="view-section" hidden>
+          <div class="section-toolbar">
+            <div>
+              <h2 class="section-heading">Event Plan &amp; Run-of-Show</h2>
+              <p class="section-sub-note">Curated by Agent 1 (Nova) &amp; Agent 2 (Atlas). Ask Agent 3 (Aura) in chat to adjust any phase.</p>
+            </div>
+            <div class="toolbar-actions">
+              <button id="addPlanPhaseBtn" class="btn-skin-dark" type="button">+ Add Plan Item</button>
+              <button id="regeneratePlanBtn" class="btn-skin-outline" type="button">✨ AI Refresh Plan</button>
+            </div>
+          </div>
+
+          <div id="planListContainer" class="plan-cards-list"></div>
+        </section>
+
+        <!-- ==================== SECTION: VENDORS ==================== -->
+        <section id="section-vendors" class="view-section" hidden>
+          <div class="section-toolbar">
+            <div>
+              <h2 class="section-heading">Vendor Management</h2>
+              <p class="section-sub-note">Coordinated by Agent 2 (Atlas) including your linked photographer and merch partners.</p>
+            </div>
+            <button id="addVendorBtn" class="btn-skin-dark" type="button">+ Add Vendor</button>
+          </div>
+
+          <div class="table-card">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Vendor Name</th>
+                  <th>Category</th>
+                  <th>Cost Estimate</th>
+                  <th>Status</th>
+                  <th>Assigned AI</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="vendorsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION: BUDGET ==================== -->
+        <section id="section-budget" class="view-section" hidden>
+          <div class="section-toolbar">
+            <div>
+              <h2 class="section-heading">Budget Breakdown</h2>
+              <p class="section-sub-note">Live tracking synced with your total event budget, vendors, merch, and photographer.</p>
+            </div>
+            <button id="addExpenseBtn" class="btn-skin-dark" type="button">+ Add Budget Line</button>
+          </div>
+
+          <div class="budget-summary-strip" id="budgetSummaryStrip"></div>
+          <div id="budgetBarsContainer" class="budget-bars-card"></div>
+
+          <div class="table-card">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Line Item</th>
+                  <th>Category</th>
+                  <th>Allocated ($)</th>
+                  <th>Spent ($)</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="budgetTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION: TASKS & 3 AI AGENTS ==================== -->
+        <section id="section-tasks" class="view-section" hidden>
+          <div class="section-toolbar">
+            <div>
+              <h2 class="section-heading">Tasks &amp; 3 AI Agents Collaboration</h2>
+              <p class="section-sub-note">See what Nova (Agent 1), Atlas (Agent 2), and Aura (Agent 3) are doing and how they collaborate.</p>
+            </div>
+            <div class="toolbar-actions">
+              <button id="runCollabCycleBtn" class="btn-skin-dark" type="button">▶ Run AI Collaboration Sync</button>
+              <button id="addTaskBtn" class="btn-skin-outline" type="button">+ Add Task</button>
+            </div>
+          </div>
+
+          <!-- Collaboration Pipeline Diagram -->
+          <div class="collab-pipeline-card" id="collabPipelineCard"></div>
+
+          <!-- Tasks Grouped by Agent + User Tasks -->
+          <div class="tasks-columns-grid" id="tasksColumnsGrid"></div>
+
+          <!-- Collaboration Log -->
+          <div class="collab-log-card">
+            <h3>Live Inter-Agent Collaboration Log</h3>
+            <ul id="collabLogList" class="collab-log-list"></ul>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION: FILES (GUEST LIST & TIMELINE) ==================== -->
+        <section id="section-files" class="view-section" hidden>
+          <div class="section-toolbar">
+            <div>
+              <h2 class="section-heading">Files: Guest List &amp; Planning Timeline</h2>
+              <p class="section-sub-note">Manage your guest roster, view planning milestones, and export files anytime.</p>
+            </div>
+            <div class="toolbar-actions">
+              <button id="exportGuestsCsvBtn" class="btn-skin-outline" type="button">⬇ Export Guest List CSV</button>
+              <button id="addGuestBtn" class="btn-skin-dark" type="button">+ Add Guest</button>
+            </div>
+          </div>
+
+          <div class="files-two-col">
+            <!-- Guest List Card -->
+            <div class="file-panel">
+              <div class="file-panel-head">
+                <div>
+                  <h3>📄 Guest_List_Master.csv</h3>
+                  <span id="guestCountBadge" class="selected-pill">0 Guests Listed</span>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Guest Name</th>
+                      <th>Role / Tier</th>
+                      <th>RSVP</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="guestsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Planning Timeline Card -->
+            <div class="file-panel">
+              <div class="file-panel-head">
+                <div>
+                  <h3>🗓 Planning_Timeline_Roadmap.pdf</h3>
+                  <span class="selected-pill">Synced with Schedule</span>
+                </div>
+                <button id="addTimelineBtn" class="btn-skin-outline btn-sm" type="button">+ Add Milestone</button>
+              </div>
+              <div id="planningTimelineList" class="timeline-list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- =========================================================
+         3RD AI AGENT CHAT WINDOW (LIVE PLAN CHANGES & CORRECTIONS)
+         ========================================================= -->
+    <aside id="agent3ChatDrawer" class="agent3-chat-drawer collapsed" aria-label="Chat with Third AI Agent">
+      <div class="chat-drawer-header">
+        <div class="chat-agent-badge">
+          <div class="agent3-avatar">A3</div>
+          <div>
+            <div class="chat-agent-name">Aura · 3rd AI Agent</div>
+            <div class="chat-agent-role">Plan Changes &amp; Live Corrections (Gemini API)</div>
+          </div>
+        </div>
+        <button id="closeChatDrawerBtn" class="chat-close-btn" type="button" aria-label="Close Chat">✕</button>
+      </div>
+
+      <div class="chat-quick-prompts">
+        <button type="button" class="quick-chip" data-prompt="Change budget to $60,000 and guests to 450">Update budget &amp; guests</button>
+        <button type="button" class="quick-chip" data-prompt="Change location to Mumbai Jio World Centre and date to Jan 24, 2027">Change date &amp; location</button>
+        <button type="button" class="quick-chip" data-prompt="Review our plan and suggest 3 improvements">Review &amp; improve plan</button>
+      </div>
+
+      <div id="chatMessagesContainer" class="chat-messages"></div>
+
+      <form id="agent3ChatForm" class="chat-input-bar">
+        <textarea id="agent3ChatInput" rows="2" placeholder="Ask Aura (Agent 3) to modify date, budget, guests, venue, merch, or fix plan details..." required></textarea>
+        <button id="agent3SendBtn" class="chat-send-btn" type="submit">Send</button>
+      </form>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       MODALS (Edit Essentials, Profile, Gemini Key, Add Items)
+       ========================================================= -->
+  <div id="appModalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modalTitle">Edit</h3>
+        <button id="modalCloseBtn" class="modal-close" type="button">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toastNotification" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
